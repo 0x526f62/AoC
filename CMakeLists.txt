@@ -15,4 +15,9 @@ set(CMAKE_TOOLCHAIN_FILE "C:/Users/robert.orton/OneDrive/AoC/vcpkg/scripts/build
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_subdirectory(include)
 add_subdirectory(2015)
-add_subdirectory(nob)
+
+# build NOB.EXE to fiddle with it.
+add_executable(nob nob.c "include/nob.h")
+target_compile_options(nob PRIVATE /wd4996)
+add_custom_command(TARGET nob POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:nob> "${CMAKE_CURRENT_SOURCE_DIR}/nob.exe")
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)

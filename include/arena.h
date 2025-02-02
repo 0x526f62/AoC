@@ -108,6 +108,19 @@ void free_region(Region* r)
 // - How many times existing region was skipped
 // - How many times allocation exceeded REGION_DEFAULT_CAPACITY
 
+
+/**
+ * Allocates memory from the given arena.
+ *
+ * @param a The arena to allocate memory from.
+ * @param size_bytes The number of bytes to allocate.
+ *
+ * @return A pointer to the allocated memory.
+ *
+ * This function allocates memory from the given arena, growing the arena as
+ * necessary to accommodate the requested size. It returns a pointer to the
+ * allocated memory, which is guaranteed to be properly aligned for any type.
+ */
 void* arena_alloc(Arena* a, size_t size_bytes)
 {
     size_t size = (size_bytes + sizeof(uintptr_t) - 1) / sizeof(uintptr_t);
@@ -137,6 +150,18 @@ void* arena_alloc(Arena* a, size_t size_bytes)
     return result;
 }
 
+/**
+ * Reallocates memory in the given arena.
+ *
+ * @param a Pointer to the arena.
+ * @param oldptr Pointer to the old memory block.
+ * @param oldsz Size of the old memory block.
+ * @param newsz Size of the new memory block.
+ *
+ * @return Pointer to the new memory block.
+ *
+ * @throws None.
+ */
 void* arena_realloc(Arena* a, void* oldptr, size_t oldsz, size_t newsz)
 {
     if (newsz <= oldsz) return oldptr;
@@ -149,9 +174,11 @@ void* arena_realloc(Arena* a, void* oldptr, size_t oldsz, size_t newsz)
     return newptr;
 }
 
+
+
 void arena_reset(Arena* a)
 {
-    for (Region* r = a->begin; r != NULL; r = r->next) {
+ for (Region* r = a->begin; r != NULL; r = r->next) {
         r->count = 0;
     }
 

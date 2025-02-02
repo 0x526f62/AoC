@@ -1,6 +1,6 @@
 // nob.c
 #define NOB_IMPLEMENTATION
-#include "nob.h"
+#include <nob.h>
 
 Nob_Proc build_program(const char* source_path, const char* output_path) {
     Nob_Cmd cmd = { 0 };

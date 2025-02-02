@@ -172748,12 +172748,33 @@ static size_t nob_temp_size = 0;
 static char nob_temp[(8*1024*1024)] = {0};
 
 _Bool nob_mkdir_if_not_exists(const char *path)
-{
+{       char temp[256];
+        char* pos = ((void *)0);
+        size_t len;
+
+        snprintf(temp, sizeof(temp), "%s", path);
+        len = strlen(temp);
+
+        if (temp[len - 1] == '/') {
+            temp[len - 1] = 0;
+        }
+
+        for (pos = temp + 1; *pos; pos++) {
+            if (*pos == '/') {
+                *pos = 0;
+
+                int result = mkdir(path);
+
+
+#line 664 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+                *pos = '/';
+            }
+        }
 
     int result = mkdir(path);
 
 
-#line 651 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 672 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
     if (result < 0) {
         if ((*_errno()) == 17) {
             nob_log(NOB_INFO, "directory `%s` already exists", path);
@@ -172826,7 +172847,7 @@ _Bool nob_copy_file(const char *src_path, const char *dst_path)
 
 
 
-#line 724 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 745 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 void nob_cmd_render(Nob_Cmd cmd, Nob_String_Builder *render)
@@ -172834,13 +172855,13 @@ void nob_cmd_render(Nob_Cmd cmd, Nob_String_Builder *render)
     for (size_t i = 0; i < cmd.count; ++i) {
         const char *arg = cmd.items[i];
         if (arg == ((void *)0)) break;
-        if (i > 0) do { const char *s = (" "); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(731)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
+        if (i > 0) do { const char *s = (" "); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(752)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
         if (!strchr(arg, ' ')) {
-            do { const char *s = (arg); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(733)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
+            do { const char *s = (arg); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(754)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
         } else {
-            do { if ((render)->count >= (render)->capacity) { (render)->capacity = (render)->capacity == 0 ? 256 : (render)->capacity*2; (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(735)), 0) ); } (render)->items[(render)->count++] = ('\''); } while (0);
-            do { const char *s = (arg); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(736)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
-            do { if ((render)->count >= (render)->capacity) { (render)->capacity = (render)->capacity == 0 ? 256 : (render)->capacity*2; (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(737)), 0) ); } (render)->items[(render)->count++] = ('\''); } while (0);
+            do { if ((render)->count >= (render)->capacity) { (render)->capacity = (render)->capacity == 0 ? 256 : (render)->capacity*2; (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(756)), 0) ); } (render)->items[(render)->count++] = ('\''); } while (0);
+            do { const char *s = (arg); size_t n = strlen(s); do { if ((render)->count + (n) > (render)->capacity) { if ((render)->capacity == 0) { (render)->capacity = 256; } while ((render)->count + (n) > (render)->capacity) { (render)->capacity *= 2; } (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(757)), 0) ); } memcpy((render)->items + (render)->count, (s), (n)*sizeof(*(render)->items)); (render)->count += (n); } while (0); } while (0);
+            do { if ((render)->count >= (render)->capacity) { (render)->capacity = (render)->capacity == 0 ? 256 : (render)->capacity*2; (render)->items = realloc((render)->items, (render)->capacity*sizeof(*(render)->items)); (void)( (!!((render)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(render)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(758)), 0) ); } (render)->items[(render)->count++] = ('\''); } while (0);
         }
     }
 }
@@ -172854,7 +172875,7 @@ Nob_Proc nob_cmd_run_async_redirect(Nob_Cmd cmd, Nob_Cmd_Redirect redirect)
 
     Nob_String_Builder sb = {0};
     nob_cmd_render(cmd, &sb);
-    do { if ((&sb)->count + (1) > (&sb)->capacity) { if ((&sb)->capacity == 0) { (&sb)->capacity = 256; } while ((&sb)->count + (1) > (&sb)->capacity) { (&sb)->capacity *= 2; } (&sb)->items = realloc((&sb)->items, (&sb)->capacity*sizeof(*(&sb)->items)); (void)( (!!((&sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(751)), 0) ); } memcpy((&sb)->items + (&sb)->count, (""), (1)*sizeof(*(&sb)->items)); (&sb)->count += (1); } while (0);
+    do { if ((&sb)->count + (1) > (&sb)->capacity) { if ((&sb)->capacity == 0) { (&sb)->capacity = 256; } while ((&sb)->count + (1) > (&sb)->capacity) { (&sb)->capacity *= 2; } (&sb)->items = realloc((&sb)->items, (&sb)->capacity*sizeof(*(&sb)->items)); (void)( (!!((&sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(772)), 0) ); } memcpy((&sb)->items + (&sb)->count, (""), (1)*sizeof(*(&sb)->items)); (&sb)->count += (1); } while (0);
     nob_log(NOB_INFO, "CMD: %s", sb.items);
     free((sb).items);
     memset(&sb, 0, sizeof(sb));
@@ -172879,7 +172900,7 @@ Nob_Proc nob_cmd_run_async_redirect(Nob_Cmd cmd, Nob_Cmd_Redirect redirect)
     
     
     nob_cmd_render(cmd, &sb);
-    do { if ((&sb)->count + (1) > (&sb)->capacity) { if ((&sb)->capacity == 0) { (&sb)->capacity = 256; } while ((&sb)->count + (1) > (&sb)->capacity) { (&sb)->capacity *= 2; } (&sb)->items = realloc((&sb)->items, (&sb)->capacity*sizeof(*(&sb)->items)); (void)( (!!((&sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(776)), 0) ); } memcpy((&sb)->items + (&sb)->count, (""), (1)*sizeof(*(&sb)->items)); (&sb)->count += (1); } while (0);
+    do { if ((&sb)->count + (1) > (&sb)->capacity) { if ((&sb)->capacity == 0) { (&sb)->capacity = 256; } while ((&sb)->count + (1) > (&sb)->capacity) { (&sb)->capacity *= 2; } (&sb)->items = realloc((&sb)->items, (&sb)->capacity*sizeof(*(&sb)->items)); (void)( (!!((&sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(797)), 0) ); } memcpy((&sb)->items + (&sb)->count, (""), (1)*sizeof(*(&sb)->items)); (&sb)->count += (1); } while (0);
     BOOL bSuccess = CreateProcessA(((void *)0), sb.items, ((void *)0), ((void *)0), 1, 0, ((void *)0), ((void *)0), &siStartInfo, &piProcInfo);
     free((sb).items);
 
@@ -172934,7 +172955,7 @@ Nob_Proc nob_cmd_run_async_redirect(Nob_Cmd cmd, Nob_Cmd_Redirect redirect)
 
 
 
-#line 832 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 853 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 Nob_Proc nob_cmd_run_async_and_reset(Nob_Cmd *cmd)
@@ -172993,7 +173014,7 @@ Nob_Fd nob_fd_open_for_read(const char *path)
     }
 
     return result;
-#line 891 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 912 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 Nob_Fd nob_fd_open_for_write(const char *path)
@@ -173028,7 +173049,7 @@ Nob_Fd nob_fd_open_for_write(const char *path)
     }
 
     return result;
-#line 926 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 947 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 void nob_fd_close(Nob_Fd fd)
@@ -173037,7 +173058,7 @@ void nob_fd_close(Nob_Fd fd)
     CloseHandle(fd);
 
 
-#line 935 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 956 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 _Bool nob_procs_wait(Nob_Procs procs)
@@ -173110,7 +173131,7 @@ _Bool nob_proc_wait(Nob_Proc proc)
 
 
 
-#line 1008 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1029 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 _Bool nob_cmd_run_sync_redirect(Nob_Cmd cmd, Nob_Cmd_Redirect redirect)
@@ -173169,7 +173190,7 @@ void nob_log(Nob_Log_Level level, const char *fmt, ...)
         break;
     case NOB_NO_LOGS: return;
     default:
-        do { fprintf((__acrt_iob_func(2)), "%s:%d: UNREACHABLE: %s\n", "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", 1066, "nob_log"); abort(); } while(0);
+        do { fprintf((__acrt_iob_func(2)), "%s:%d: UNREACHABLE: %s\n", "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", 1087, "nob_log"); abort(); } while(0);
     }
 
     va_list args;
@@ -173190,14 +173211,14 @@ _Bool nob_read_entire_dir(const char *parent, Nob_File_Paths *children)
         nob_log(NOB_ERROR, "Could not open directory %s: %s", parent, nob_win32_error_message(GetLastError()));
         
 
-#line 1088 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1109 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
         do { result = (0); goto defer; } while(0);
     }
 
     (*_errno()) = 0;
     struct dirent *ent = readdir(dir);
     while (ent != ((void *)0)) {
-        do { if ((children)->count >= (children)->capacity) { (children)->capacity = (children)->capacity == 0 ? 256 : (children)->capacity*2; (children)->items = realloc((children)->items, (children)->capacity*sizeof(*(children)->items)); (void)( (!!((children)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(children)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1094)), 0) ); } (children)->items[(children)->count++] = (nob_temp_strdup(ent->d_name)); } while (0);
+        do { if ((children)->count >= (children)->capacity) { (children)->capacity = (children)->capacity == 0 ? 256 : (children)->capacity*2; (children)->items = realloc((children)->items, (children)->capacity*sizeof(*(children)->items)); (void)( (!!((children)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(children)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1115)), 0) ); } (children)->items[(children)->count++] = (nob_temp_strdup(ent->d_name)); } while (0);
         ent = readdir(dir);
     }
 
@@ -173206,7 +173227,7 @@ _Bool nob_read_entire_dir(const char *parent, Nob_File_Paths *children)
         nob_log(NOB_ERROR, "Could not read directory %s: %s", parent, nob_win32_error_message(GetLastError()));
         
 
-#line 1104 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1125 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
         do { result = (0); goto defer; } while(0);
     }
 
@@ -173272,7 +173293,7 @@ Nob_File_Type nob_get_file_type(const char *path)
 
 
 
-#line 1170 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1191 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 _Bool nob_copy_directory_recursively(const char *src_path, const char *dst_path)
@@ -173296,16 +173317,16 @@ _Bool nob_copy_directory_recursively(const char *src_path, const char *dst_path)
                 if (strcmp(children.items[i], "..") == 0) continue;
 
                 src_sb.count = 0;
-                do { const char *s = (src_path); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1193)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
-                do { const char *s = ("/"); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1194)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
-                do { const char *s = (children.items[i]); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1195)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
-                do { if ((&src_sb)->count + (1) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (1) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1196)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (""), (1)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (1); } while (0);
+                do { const char *s = (src_path); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1214)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
+                do { const char *s = ("/"); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1215)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
+                do { const char *s = (children.items[i]); size_t n = strlen(s); do { if ((&src_sb)->count + (n) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (n) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1216)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (s), (n)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (n); } while (0); } while (0);
+                do { if ((&src_sb)->count + (1) > (&src_sb)->capacity) { if ((&src_sb)->capacity == 0) { (&src_sb)->capacity = 256; } while ((&src_sb)->count + (1) > (&src_sb)->capacity) { (&src_sb)->capacity *= 2; } (&src_sb)->items = realloc((&src_sb)->items, (&src_sb)->capacity*sizeof(*(&src_sb)->items)); (void)( (!!((&src_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&src_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1217)), 0) ); } memcpy((&src_sb)->items + (&src_sb)->count, (""), (1)*sizeof(*(&src_sb)->items)); (&src_sb)->count += (1); } while (0);
 
                 dst_sb.count = 0;
-                do { const char *s = (dst_path); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1199)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
-                do { const char *s = ("/"); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1200)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
-                do { const char *s = (children.items[i]); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1201)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
-                do { if ((&dst_sb)->count + (1) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (1) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1202)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (""), (1)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (1); } while (0);
+                do { const char *s = (dst_path); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1220)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
+                do { const char *s = ("/"); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1221)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
+                do { const char *s = (children.items[i]); size_t n = strlen(s); do { if ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (n) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1222)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (s), (n)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (n); } while (0); } while (0);
+                do { if ((&dst_sb)->count + (1) > (&dst_sb)->capacity) { if ((&dst_sb)->capacity == 0) { (&dst_sb)->capacity = 256; } while ((&dst_sb)->count + (1) > (&dst_sb)->capacity) { (&dst_sb)->capacity *= 2; } (&dst_sb)->items = realloc((&dst_sb)->items, (&dst_sb)->capacity*sizeof(*(&dst_sb)->items)); (void)( (!!((&dst_sb)->items != ((void *)0) && "Buy more RAM lol")) || (_wassert(L"(&dst_sb)->items != NULL && \"Buy more RAM lol\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1223)), 0) ); } memcpy((&dst_sb)->items + (&dst_sb)->count, (""), (1)*sizeof(*(&dst_sb)->items)); (&dst_sb)->count += (1); } while (0);
 
                 if (!nob_copy_directory_recursively(src_sb.items, dst_sb.items)) {
                     do { result = (0); goto defer; } while(0);
@@ -173328,7 +173349,7 @@ _Bool nob_copy_directory_recursively(const char *src_path, const char *dst_path)
             do { result = (0); goto defer; } while(0);
         } break;
 
-        default: do { fprintf((__acrt_iob_func(2)), "%s:%d: UNREACHABLE: %s\n", "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", 1225, "nob_copy_directory_recursively"); abort(); } while(0);
+        default: do { fprintf((__acrt_iob_func(2)), "%s:%d: UNREACHABLE: %s\n", "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", 1246, "nob_copy_directory_recursively"); abort(); } while(0);
     }
 
 defer:
@@ -173343,7 +173364,7 @@ char *nob_temp_strdup(const char *cstr)
 {
     size_t n = strlen(cstr);
     char *result = nob_temp_alloc(n + 1);
-    (void)( (!!(result != ((void *)0) && "Increase NOB_TEMP_CAPACITY")) || (_wassert(L"result != NULL && \"Increase NOB_TEMP_CAPACITY\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1240)), 0) );
+    (void)( (!!(result != ((void *)0) && "Increase NOB_TEMP_CAPACITY")) || (_wassert(L"result != NULL && \"Increase NOB_TEMP_CAPACITY\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1261)), 0) );
     memcpy(result, cstr, n);
     result[n] = '\0';
     return result;
@@ -173364,9 +173385,9 @@ char *nob_temp_sprintf(const char *format, ...)
     int n = vsnprintf(((void *)0), 0, format, args);
     ((void)(args = (va_list)0));
 
-    (void)( (!!(n >= 0)) || (_wassert(L"n >= 0", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1261)), 0) );
+    (void)( (!!(n >= 0)) || (_wassert(L"n >= 0", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1282)), 0) );
     char *result = nob_temp_alloc(n + 1);
-    (void)( (!!(result != ((void *)0) && "Extend the size of the temporary allocator")) || (_wassert(L"result != NULL && \"Extend the size of the temporary allocator\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1263)), 0) );
+    (void)( (!!(result != ((void *)0) && "Extend the size of the temporary allocator")) || (_wassert(L"result != NULL && \"Extend the size of the temporary allocator\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1284)), 0) );
     
     ((void)(__va_start(&args, format)));
     vsnprintf(result, n + 1, format, args);
@@ -173393,7 +173414,7 @@ void nob_temp_rewind(size_t checkpoint)
 const char *nob_temp_sv_to_cstr(Nob_String_View sv)
 {
     char *result = nob_temp_alloc(sv.count + 1);
-    (void)( (!!(result != ((void *)0) && "Extend the size of the temporary allocator")) || (_wassert(L"result != NULL && \"Extend the size of the temporary allocator\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1290)), 0) );
+    (void)( (!!(result != ((void *)0) && "Extend the size of the temporary allocator")) || (_wassert(L"result != NULL && \"Extend the size of the temporary allocator\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1311)), 0) );
     memcpy(result, sv.data, sv.count);
     result[sv.count] = '\0';
     return result;
@@ -173464,7 +173485,7 @@ int nob_needs_rebuild(const char *output_path, const char **input_paths, size_t 
 
 
 
-#line 1362 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1383 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 int nob_needs_rebuild1(const char *output_path, const char *input_path)
@@ -173482,7 +173503,7 @@ const char *nob_path_name(const char *path)
 
 
 
-#line 1380 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1401 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 _Bool nob_rename(const char *old_path, const char *new_path)
@@ -173498,7 +173519,7 @@ _Bool nob_rename(const char *old_path, const char *new_path)
 
 
 
-#line 1396 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1417 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
     return 1;
 }
 
@@ -173516,7 +173537,7 @@ _Bool nob_read_entire_file(const char *path, Nob_String_Builder *sb)
     size_t new_count = sb->count + m;
     if (new_count > sb->capacity) {
         sb->items = realloc(sb->items, new_count);
-        (void)( (!!(sb->items != ((void *)0) && "Buy more RAM lool!!")) || (_wassert(L"sb->items != NULL && \"Buy more RAM lool!!\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1413)), 0) );
+        (void)( (!!(sb->items != ((void *)0) && "Buy more RAM lool!!")) || (_wassert(L"sb->items != NULL && \"Buy more RAM lool!!\"", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1434)), 0) );
         sb->capacity = new_count;
     }
 
@@ -173629,7 +173650,7 @@ int nob_file_exists(const char *file_path)
 
 
 
-#line 1527 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1548 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 const char *nob_get_current_dir_temp()
@@ -173656,7 +173677,7 @@ const char *nob_get_current_dir_temp()
 
 
 
-#line 1554 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1575 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 _Bool nob_set_current_dir(const char *path)
@@ -173673,7 +173694,7 @@ _Bool nob_set_current_dir(const char *path)
 
 
 
-#line 1571 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1592 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 }
 
 
@@ -173687,7 +173708,7 @@ struct DIR
 
 DIR *opendir(const char *dirpath)
 {
-    (void)( (!!(dirpath)) || (_wassert(L"dirpath", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1584)), 0) );
+    (void)( (!!(dirpath)) || (_wassert(L"dirpath", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1605)), 0) );
 
     char buffer[260];
     snprintf(buffer, 260, "%s\\*", dirpath);
@@ -173714,7 +173735,7 @@ fail:
 
 struct dirent *readdir(DIR *dirp)
 {
-    (void)( (!!(dirp)) || (_wassert(L"dirp", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1611)), 0) );
+    (void)( (!!(dirp)) || (_wassert(L"dirp", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1632)), 0) );
 
     if (dirp->dirent == ((void *)0)) {
         dirp->dirent = (struct dirent*)calloc(1, sizeof(struct dirent));
@@ -173742,7 +173763,7 @@ struct dirent *readdir(DIR *dirp)
 
 int closedir(DIR *dirp)
 {
-    (void)( (!!(dirp)) || (_wassert(L"dirp", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1639)), 0) );
+    (void)( (!!(dirp)) || (_wassert(L"dirp", L"C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h", (unsigned)(1660)), 0) );
 
     if(!FindClose(dirp->hFind)) {
         
@@ -173758,10 +173779,10 @@ int closedir(DIR *dirp)
 
     return 0;
 }
-#line 1656 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1677 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 
 
-#line 1659 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1680 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 
 
 
@@ -173861,7 +173882,7 @@ int closedir(DIR *dirp)
 
 
 
-#line 1759 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
+#line 1780 "C:\\Users\\robert.orton\\OneDrive\\AoC\\nob\\nob.h"
 
 
 
